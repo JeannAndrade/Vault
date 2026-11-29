@@ -20,3 +20,7 @@ A Api expõe `/health/live` (sem checks) e `/health/ready` (conectividade dos do
 - `depends_on` só garante a ordem na primeira subida; após um reboot, vale `restart: unless-stopped` e a readiness que se recupera sozinha.
 - Os endpoints são anônimos: ficam seguros porque a Api não é publicada.
 - A readiness prova conectividade, não migrations aplicadas (isso vem da ordem do compose).
+
+## Atualização (2026-11-29)
+
+O `MapLumiaHealthChecks` e as constantes `LumiaHealthCheckPaths` e `LumiaHealthCheckTags` passaram a vir do pacote `Lumia.Foundation.AspNetCore` (0.33.0), compartilhado entre Api e Web; o comportamento e as rotas não mudaram.

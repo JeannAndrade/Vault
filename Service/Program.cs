@@ -1,4 +1,5 @@
 using Application.Corretoras.Queries.GetCorretora;
+using LumiaFoundation.AspNetCore.Commons.Extensions;
 using LumiaFoundation.AspNetCore.Api.Commons.Extensions;
 using LumiaFoundation.AspNetCore.Api.ExceptionHandlers;
 using LumiaFoundation.Auth.Config;
