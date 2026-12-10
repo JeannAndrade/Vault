@@ -2,7 +2,7 @@
 # Estágio de build: base comum a todos os estágios de publicação.
 # Restaura as dependências em camada separada para aproveitar o cache.
 # ---------------------------------------------------------------------------
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /source
 
 COPY global.json ./
@@ -35,7 +35,7 @@ RUN dotnet publish Presentation/Presentation.csproj -c Release -o /app --no-rest
 # ---------------------------------------------------------------------------
 # Imagem final da Vault.Api
 # ---------------------------------------------------------------------------
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS api
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS api
 WORKDIR /app
 
 ENV ASPNETCORE_URLS=http://+:8080
@@ -108,7 +108,7 @@ RUN /tools/dotnet-ef migrations bundle \
 # ---------------------------------------------------------------------------
 # Imagem final do migrador: só o necessário para executar os bundles
 # ---------------------------------------------------------------------------
-FROM mcr.microsoft.com/dotnet/runtime-deps:10.0 AS migrations
+FROM mcr.microsoft.com/dotnet/runtime-deps:11.0 AS migrations
 WORKDIR /app
 
 # Bundles autossuficientes podem extrair bibliotecas nativas ao iniciar;
@@ -124,7 +124,7 @@ ENTRYPOINT ["migrate"]
 # ---------------------------------------------------------------------------
 # Imagem final da Vault.Web (único componente publicado ao host)
 # ---------------------------------------------------------------------------
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS web
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS web
 WORKDIR /app
 
 ENV ASPNETCORE_URLS=http://+:8080
