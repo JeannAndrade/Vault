@@ -97,7 +97,7 @@ public class CotacoesController(
         this.ValidarCorpo(dto);
 
         await _updateCotacaoCommand.ExecuteAsync(
-            dto!.ToUpdateCotacaoCommand(),
+            dto!.ToModelForUpdate(),
             GetCurrentUserId(),
             id,
             cancellationToken);

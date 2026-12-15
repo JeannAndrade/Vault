@@ -71,7 +71,7 @@ public class TiposRendaController(
     [ProducesResponseType(typeof(ErrorDetails), StatusCodes.Status422UnprocessableEntity)]
     public async Task<ActionResult<TipoRendaDto>> UpdateTipoRenda(Guid id, [FromBody] TipoRendaForUpdateDto tipoRenda, CancellationToken cancellationToken)
     {
-        _ = await _updateTipoRendaCommand.ExecuteAsync(tipoRenda.ToUpdateTipoRendaCommand(), GetCurrentUserId(), id, cancellationToken);
+        _ = await _updateTipoRendaCommand.ExecuteAsync(tipoRenda.ToModelForUpdate(), GetCurrentUserId(), id, cancellationToken);
 
         return NoContent();
     }

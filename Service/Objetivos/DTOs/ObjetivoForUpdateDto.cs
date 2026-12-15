@@ -11,7 +11,7 @@ public record ObjetivoForUpdateDto(
     string OndeAplicar,
     bool EstaAtivo)
 {
-  public ObjetivoModelForUpdate ToUpdateObjetivoCommand() => new()
+  public ObjetivoModelForUpdate ToModelForUpdate() => new()
   {
     Nome = Nome,
     Descricao = Descricao,

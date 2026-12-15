@@ -86,7 +86,7 @@ public class ObjetivosController(
     [ProducesResponseType(typeof(ErrorDetails), StatusCodes.Status422UnprocessableEntity)]
     public async Task<ActionResult<ObjetivoDto>> UpdateObjetivo(Guid id, [FromBody] ObjetivoForUpdateDto objetivo, CancellationToken cancellationToken)
     {
-        _ = await _updateObjetivoCommand.ExecuteAsync(objetivo.ToUpdateObjetivoCommand(), GetCurrentUserId(), id, cancellationToken);
+        _ = await _updateObjetivoCommand.ExecuteAsync(objetivo.ToModelForUpdate(), GetCurrentUserId(), id, cancellationToken);
 
         return NoContent();
     }

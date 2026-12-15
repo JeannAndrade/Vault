@@ -72,7 +72,7 @@ public class EmissoresController(
     [ProducesResponseType(typeof(ErrorDetails), StatusCodes.Status422UnprocessableEntity)]
     public async Task<ActionResult<EmissorDto>> UpdateEmissor(Guid id, [FromBody] EmissorForUpdateDto emissor, CancellationToken cancellationToken)
     {
-        _ = await _updateEmissorCommand.ExecuteAsync(emissor.ToUpdateEmissorCommand(), GetCurrentUserId(), id, cancellationToken);
+        _ = await _updateEmissorCommand.ExecuteAsync(emissor.ToModelForUpdate(), GetCurrentUserId(), id, cancellationToken);
 
         return NoContent();
     }

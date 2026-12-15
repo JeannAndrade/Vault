@@ -9,9 +9,8 @@ public record CorretoraModelForUpdate
     [MaxLength(60, ErrorMessage = "Nome da Corretora não deve exceder 60 caracteres")]
     public string Nome { get; set; } = string.Empty;
 
-    public Corretora UpdateDomain(Corretora corretora)
+    public Corretora ToDomain() => new()
     {
-        corretora.Nome = Nome;
-        return corretora;
-    }
+        Nome = Nome
+    };
 }

@@ -30,7 +30,7 @@ public class EncerramentoMovimentoController(
         CancellationToken cancellationToken)
     {
         await encerrarMovimentoCommand.ExecuteAsync(
-            dto.ToEncerrarMovimentoCommand(),
+            dto.ToModelForEncerramento(),
             GetCurrentUserId(),
             id,
             cancellationToken);

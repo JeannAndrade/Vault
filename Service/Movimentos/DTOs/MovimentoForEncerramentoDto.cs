@@ -11,7 +11,7 @@ public record MovimentoForEncerramentoDto
 
     public DateTime? Data { get; init; }
 
-    public MovimentoModelForEncerramento ToEncerrarMovimentoCommand() => new()
+    public MovimentoModelForEncerramento ToModelForEncerramento() => new()
     {
         Motivo = Motivo,
         Data = Data

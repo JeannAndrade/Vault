@@ -50,22 +50,22 @@ public class MovimentoForCreationAndUpdateDtoTests
     }
 
     [Fact]
-    public void ToUpdateMovimentoCommand_MapsDataVencimento()
+    public void ToModelForUpdate_MapsDataVencimento()
     {
         var vencimento = new DateTime(2030, 1, 15);
         var dto = new MovimentoForUpdateDto { DataVencimento = vencimento };
 
-        var command = dto.ToUpdateMovimentoCommand();
+        var command = dto.ToModelForUpdate();
 
         Assert.Equal(vencimento, command.DataVencimento);
     }
 
     [Fact]
-    public void ToUpdateValorLiquidoCommand_MapsValorLiquidoAtual()
+    public void ToModelForUpdateValorLiquido_MapsValorLiquidoAtual()
     {
         var dto = new MovimentoForUpdateValorLiquidoDto { ValorLiquidoAtual = 1234.56m };
 
-        var command = dto.ToUpdateValorLiquidoCommand();
+        var command = dto.ToModelForUpdateValorLiquido();
 
         Assert.Equal(dto.ValorLiquidoAtual, command.ValorLiquidoAtual);
     }

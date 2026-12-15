@@ -4,5 +4,5 @@ namespace Service.Emissores.DTOs;
 
 public record EmissorForUpdateDto(string Nome)
 {
-  public EmissorModelForUpdate ToUpdateEmissorCommand() => new() { Nome = Nome };
+  public EmissorModelForUpdate ToModelForUpdate() => new() { Nome = Nome };
 }

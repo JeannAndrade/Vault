@@ -4,7 +4,7 @@ namespace Service.Cotacoes.DTOs;
 
 public record CotacaoForUpdateDto(string? Papel, decimal Valor, DateTime Data)
 {
-    public CotacaoModelForUpdate ToUpdateCotacaoCommand() => new()
+    public CotacaoModelForUpdate ToModelForUpdate() => new()
     {
         Papel = Papel,
         Valor = Valor,

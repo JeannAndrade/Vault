@@ -72,7 +72,7 @@ public class CorretorasController(
     [ProducesResponseType(typeof(ErrorDetails), StatusCodes.Status422UnprocessableEntity)]
     public async Task<ActionResult<CorretoraDto>> UpdateCorretora(Guid id, [FromBody] CorretoraForUpdateDto corretora, CancellationToken cancellationToken)
     {
-        _ = await _updateCorretoraCommand.ExecuteAsync(corretora.ToUpdateCorretoraCommand(), GetCurrentUserId(), id, cancellationToken);
+        _ = await _updateCorretoraCommand.ExecuteAsync(corretora.ToModelForUpdate(), GetCurrentUserId(), id, cancellationToken);
 
         return NoContent();
     }

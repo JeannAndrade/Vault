@@ -6,7 +6,7 @@ public record MovimentoForUpdateValorLiquidoDto
 {
     public decimal ValorLiquidoAtual { get; init; }
 
-    public MovimentoModelForUpdateValorLiquido ToUpdateValorLiquidoCommand() => new()
+    public MovimentoModelForUpdateValorLiquido ToModelForUpdateValorLiquido() => new()
     {
         ValorLiquidoAtual = ValorLiquidoAtual
     };

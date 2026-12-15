@@ -4,5 +4,5 @@ namespace Service.TiposRenda.DTOs;
 
 public record TipoRendaForUpdateDto(string Nome)
 {
-  public TipoRendaModelForUpdate ToUpdateTipoRendaCommand() => new() { Nome = Nome };
+  public TipoRendaModelForUpdate ToModelForUpdate() => new() { Nome = Nome };
 }

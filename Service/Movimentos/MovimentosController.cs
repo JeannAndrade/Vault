@@ -118,7 +118,7 @@ public class MovimentosController(
     [ProducesResponseType(typeof(ErrorDetails), StatusCodes.Status500InternalServerError)]
     public async Task<ActionResult<MovimentoDto>> UpdateMovimento(Guid id, [FromBody] MovimentoForUpdateDto movimento, CancellationToken cancellationToken)
     {
-        _ = await _updateMovimentoCommand.ExecuteAsync(movimento.ToUpdateMovimentoCommand(), GetCurrentUserId(), id, cancellationToken);
+        _ = await _updateMovimentoCommand.ExecuteAsync(movimento.ToModelForUpdate(), GetCurrentUserId(), id, cancellationToken);
 
         return NoContent();
     }
@@ -134,7 +134,7 @@ public class MovimentosController(
         CancellationToken cancellationToken)
     {
         await _updateValorLiquidoMovimentoCommand.ExecuteAsync(
-            movimento.ToUpdateValorLiquidoCommand(), GetCurrentUserId(), id, cancellationToken);
+            movimento.ToModelForUpdateValorLiquido(), GetCurrentUserId(), id, cancellationToken);
 
         return NoContent();
     }

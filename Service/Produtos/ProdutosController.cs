@@ -72,7 +72,7 @@ public class ProdutosController(
     [ProducesResponseType(typeof(ErrorDetails), StatusCodes.Status422UnprocessableEntity)]
     public async Task<ActionResult<ProdutoDto>> UpdateProduto(Guid id, [FromBody] ProdutoForUpdateDto produto, CancellationToken cancellationToken)
     {
-        _ = await _updateProdutoCommand.ExecuteAsync(produto.ToUpdateProdutoCommand(), GetCurrentUserId(), id, cancellationToken);
+        _ = await _updateProdutoCommand.ExecuteAsync(produto.ToModelForUpdate(), GetCurrentUserId(), id, cancellationToken);
 
         return NoContent();
     }

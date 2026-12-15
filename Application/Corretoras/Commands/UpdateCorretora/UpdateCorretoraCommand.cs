@@ -15,7 +15,7 @@ public class UpdateCorretoraCommand(IRepositoryManager repositoryManager) : IUpd
         var corretora = await _repositoryManager.Corretora.GetAsync(ownerId, corretoraId, trackChanges: true, cancellationToken)
         ?? throw new EntityNotFoundException("Corretora não encontrada");
 
-        _repositoryManager.Corretora.Update(corretoraModel.UpdateDomain(corretora));
+        _repositoryManager.Corretora.Update(corretoraModel.ToDomain());
         await _repositoryManager.SaveAsync(cancellationToken);
 
         return CorretoraModel.FromDomain(corretora);

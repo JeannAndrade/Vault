@@ -4,5 +4,5 @@ namespace Service.Corretoras.DTOs;
 
 public record CorretoraForUpdateDto(string Nome)
 {
-    public CorretoraModelForUpdate ToUpdateCorretoraCommand() => new() { Nome = Nome };
+    public CorretoraModelForUpdate ToModelForUpdate() => new() { Nome = Nome };
 }
