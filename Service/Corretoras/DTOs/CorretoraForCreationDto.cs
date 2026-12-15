@@ -4,5 +4,5 @@ namespace Service.Corretoras.DTOs;
 
 public record CorretoraForCreationDto(string Nome)
 {
-    public CorretoraModelForCreation ToCreateCorretoraCommand() => new() { Nome = Nome };
+    public CorretoraModelForCreation ToModelForCreation() => new() { Nome = Nome };
 }

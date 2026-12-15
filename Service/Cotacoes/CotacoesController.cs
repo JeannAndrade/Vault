@@ -84,7 +84,7 @@ public class CotacoesController(
         this.ValidarCorpo(dto);
 
         var cotacaoCriada = await _createCotacaoCommand.ExecuteAsync(
-            dto!.ToCreateCotacaoCommand(),
+            dto!.ToModelForCreation(),
             GetCurrentUserId(),
             cancellationToken);
 

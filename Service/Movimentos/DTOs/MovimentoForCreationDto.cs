@@ -26,7 +26,7 @@ public record MovimentoForCreationDto
     public bool AtualizaPorCotacao { get; init; }
     public decimal ValorLiquidoAtual { get; init; }
 
-    public MovimentoModelForCreation ToCreateMovimentoCommand() => new()
+    public MovimentoModelForCreation ToModelForCreation() => new()
     {
         ObjetivoId = ObjetivoId,
         TipoRendaId = TipoRendaId,

@@ -4,5 +4,5 @@ namespace Service.Emissores.DTOs;
 
 public record EmissorForCreationDto(string Nome)
 {
-  public EmissorModelForCreation ToCreateEmissorCommand() => new(Nome);
+  public EmissorModelForCreation ToModelForCreation() => new(Nome);
 }

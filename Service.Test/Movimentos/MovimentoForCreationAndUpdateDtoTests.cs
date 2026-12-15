@@ -6,18 +6,18 @@ namespace Service.Test.Movimentos;
 public class MovimentoForCreationAndUpdateDtoTests
 {
     [Fact]
-    public void ToCreateMovimentoCommand_MapsDataVencimento()
+    public void ToModelForCreation_MapsDataVencimento()
     {
         var vencimento = new DateTime(2030, 1, 15);
         var dto = new MovimentoForCreationDto { DataVencimento = vencimento };
 
-        var command = dto.ToCreateMovimentoCommand();
+        var command = dto.ToModelForCreation();
 
         Assert.Equal(vencimento, command.DataVencimento);
     }
 
     [Fact]
-    public void ToCreateMovimentoCommand_MapsEncerramentoOpcional()
+    public void ToModelForCreation_MapsEncerramentoOpcional()
     {
         var dataEncerramento = new DateTime(2026, 10, 20);
         var dto = new MovimentoForCreationDto
@@ -26,16 +26,16 @@ public class MovimentoForCreationAndUpdateDtoTests
             DataEncerramento = dataEncerramento
         };
 
-        var command = dto.ToCreateMovimentoCommand();
+        var command = dto.ToModelForCreation();
 
         Assert.Equal(MotivoEncerramento.Reinvestido, command.MotivoEncerramento);
         Assert.Equal(dataEncerramento, command.DataEncerramento);
     }
 
     [Fact]
-    public void ToCreateMovimentoCommand_SemEncerramentoMantemCamposNulos()
+    public void ToModelForCreation_SemEncerramentoMantemCamposNulos()
     {
-        var command = new MovimentoForCreationDto().ToCreateMovimentoCommand();
+        var command = new MovimentoForCreationDto().ToModelForCreation();
 
         Assert.Null(command.MotivoEncerramento);
         Assert.Null(command.DataEncerramento);

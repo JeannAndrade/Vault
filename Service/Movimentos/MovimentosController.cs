@@ -106,7 +106,7 @@ public class MovimentosController(
     [ProducesResponseType(typeof(ErrorDetails), StatusCodes.Status500InternalServerError)]
     public async Task<ActionResult<MovimentoDto>> CreateMovimento([FromBody] MovimentoForCreationDto movimento, CancellationToken cancellationToken)
     {
-        var createdMovimento = await _createMovimentoCommand.ExecuteAsync(movimento.ToCreateMovimentoCommand(), GetCurrentUserId(), cancellationToken);
+        var createdMovimento = await _createMovimentoCommand.ExecuteAsync(movimento.ToModelForCreation(), GetCurrentUserId(), cancellationToken);
 
         return CreatedAtRoute("MovimentoById", new { id = createdMovimento.Id }, MovimentoDto.FromApplication(createdMovimento));
     }
