@@ -5,7 +5,7 @@
 FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /source
 
-COPY global.json ./
+COPY global.json Directory.Build.props Directory.Packages.props ./
 
 # Somente os .csproj de cada cadeia de dependência (Api e Web são independentes).
 COPY Domain/Domain.csproj Domain/
