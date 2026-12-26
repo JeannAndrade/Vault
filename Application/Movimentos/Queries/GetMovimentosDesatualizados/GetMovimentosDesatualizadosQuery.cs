@@ -7,7 +7,7 @@ public class GetMovimentosDesatualizadosQuery(
     IRepositoryManager repositoryManager,
     IDateTimeProvider dateTimeProvider) : IGetMovimentosDesatualizadosQuery
 {
-    private const int DiasLimite = 30;
+    private const int DiasLimite = 60;
     private const int QuantidadeMaxima = 12;
     private readonly IRepositoryManager _repository = repositoryManager;
     private readonly IDateTimeProvider _dateTimeProvider = dateTimeProvider;

@@ -26,13 +26,13 @@ public class GetMovimentosDesatualizadosQueryTests
     {
         using var cts = new CancellationTokenSource();
         var movimento = new Movimento { OwnerId = _ownerId, ValorLiquidoAtual = 10m };
-        _movimentos.Setup(r => r.GetDesatualizadosAsync(_ownerId, new DateTime(2026, 9, 10), 12, cts.Token))
+        _movimentos.Setup(r => r.GetDesatualizadosAsync(_ownerId, new DateTime(2026, 8, 11), 12, cts.Token))
             .ReturnsAsync([movimento]);
 
         var resultado = await _query.ExecuteAsync(_ownerId, cts.Token);
 
         Assert.Equal(movimento.Id, Assert.Single(resultado).Id);
-        _movimentos.Verify(r => r.GetDesatualizadosAsync(_ownerId, new DateTime(2026, 9, 10), 12, cts.Token), Times.Once);
+        _movimentos.Verify(r => r.GetDesatualizadosAsync(_ownerId, new DateTime(2026, 8, 11), 12, cts.Token), Times.Once);
     }
 
     [Fact]

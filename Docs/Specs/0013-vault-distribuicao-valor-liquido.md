@@ -469,7 +469,7 @@ Preparar um título de teste (Tipo de Renda, Corretora, Produto e Emissor) com t
 1. `dotnet test` na solution inteira, tudo verde.
 2. **Preview do cenário base:** informar `5.000` e simular. Conferir: aportes do mais antigo ao mais recente; soma dos "Novo valor líquido" exatamente `5.000,00`; ganho total `1.000,00`; taxa efetiva anual em torno de 22,5%; valores aproximados de 1.771,70, 2.428,30 e 800,00; ganho do aporte de hoje entre `-0,02` e `0,02`; nenhum valor negativo.
 3. **Confirmar:** a tela volta com a mensagem de sucesso. No banco, `SELECT MovimentoId, ValorLiquidoAtual, DataAtualizacaoValorLiquido FROM Movimentos WHERE ...` mostra os novos valores e a data de hoje, e `SELECT SUM(ValorLiquidoAtual)` do título dá exatamente `5.000,00`. A listagem de Movimentos, filtrada pelo título, mostra os mesmos valores.
-4. **Saída da lista de desatualizados:** ajustar `DataAtualizacaoValorLiquido` dos três para 40 dias atrás, confirmar a distribuição e verificar que os três deixam de aparecer em "Manutenção Valor Líquido".
+4. **Saída da lista de desatualizados:** ajustar `DataAtualizacaoValorLiquido` dos três para 70 dias atrás, confirmar a distribuição e verificar que os três deixam de aparecer em "Manutenção Valor Líquido".
 5. **Prejuízo moderado:** informar `3.500`. Ganhos negativos em todos os aportes com tempo, soma exata e nenhum valor final negativo.
 6. **Perda total:** informar `0` em um título de teste. Todos os valores ficam `0,00` e a gravação funciona.
 7. **Prejuízo extremo:** título com aportes de R$ 100 (1.095 dias) e R$ 900 (4 dias), valor `50`. O preview mostra o aviso e **não** oferece confirmar. Chamando a Api direto na gravação com o mesmo corpo: 422 e nenhum valor alterado no banco.

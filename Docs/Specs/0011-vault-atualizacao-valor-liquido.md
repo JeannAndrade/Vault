@@ -12,7 +12,7 @@
 
 ## 1. Resumo
 
-Os Movimentos ativos cujo valor líquido não é atualizado há **mais de 30 dias** devem aparecer numa nova tela, **Manutenção Valor Líquido**. Cada linha tem um campo e o botão **Atualizar**, que altera somente `ValorLiquidoAtual`. Para isso, `Movimentos` ganha a coluna `DataAtualizacaoValorLiquido`. Movimentos novos nascem com essa data igual ao dia do cadastro.
+Os Movimentos ativos cujo valor líquido não é atualizado há **mais de 60 dias** devem aparecer numa nova tela, **Manutenção Valor Líquido**. Cada linha tem um campo e o botão **Atualizar**, que altera somente `ValorLiquidoAtual`. Para isso, `Movimentos` ganha a coluna `DataAtualizacaoValorLiquido`. Movimentos novos nascem com essa data igual ao dia do cadastro.
 
 ## 2. Decisões aprovadas
 
@@ -34,7 +34,7 @@ Os Movimentos ativos cujo valor líquido não é atualizado há **mais de 30 dia
 | Extra 3 | `MovimentoModel` e `MovimentoDto` **não** expõem a data por ora |
 | Extra 4 | Menu: dropdown **"Manutenção"** com o item **"Manutenção Valor Líquido"** |
 
-Regra de negócio: entra na lista o Movimento com `EstaAtivo = true` e `DataAtualizacaoValorLiquido < (hoje UTC - 30 dias)`. Exatamente 30 dias **não** entra; 31 dias entra.
+Regra de negócio: entra na lista o Movimento com `EstaAtivo = true` e `DataAtualizacaoValorLiquido < (hoje UTC - 60 dias)`. Exatamente 60 dias **não** entra; 61 dias entra.
 
 ## 3. Verificações já feitas na lib (não repetir)
 
@@ -77,12 +77,12 @@ Criar `Docs/adr/0011-atualizacao-do-valor-liquido.md` no formato dos ADRs existe
 
 ## Contexto
 
-O Valor Líquido Atual de cada Movimento é informado manualmente. Sem a data da última atualização, não há como saber quais investimentos estão com o valor defasado. A regra de negócio é: um Movimento ativo precisa de atualização quando passaram mais de 30 dias desde a última atualização do valor líquido.
+O Valor Líquido Atual de cada Movimento é informado manualmente. Sem a data da última atualização, não há como saber quais investimentos estão com o valor defasado. A regra de negócio é: um Movimento ativo precisa de atualização quando passaram mais de 60 dias desde a última atualização do valor líquido.
 
 ## Decisão
 
 - Nova coluna `DataAtualizacaoValorLiquido` em `Movimentos` (`datetime(6)`, obrigatória), guardando somente a data, em UTC. Os Movimentos existentes recebem a `DataInvestimento` na migration; os novos recebem a data do cadastro (e não a `DataInvestimento`, que pode ser retroativa).
-- Regra: entra na lista o Movimento com `EstaAtivo = true` e `DataAtualizacaoValorLiquido < hoje - 30 dias` (UTC). Objetivo inativo não filtra, como no ADR 0010.
+- Regra: entra na lista o Movimento com `EstaAtivo = true` e `DataAtualizacaoValorLiquido < hoje - 60 dias` (UTC). Objetivo inativo não filtra, como no ADR 0010.
 - `GET api/movimentos/desatualizados`: sem paginação, com 12 itens fixos (constante no código), ordenados por `DataAtualizacaoValorLiquido` e `Id` ascendentes (os mais antigos primeiro). Modelo e DTOs dedicados, com os mesmos campos dos próximos vencimentos (ADR 0010).
 - `PATCH api/movimentos/{id}/valor-liquido`, corpo apenas com `ValorLiquidoAtual` (maior ou igual a zero), resposta 204. Altera somente `ValorLiquidoAtual` e `DataAtualizacaoValorLiquido`. O `PUT` completo não renova a data.
 - `IDateTimeProvider` (`UtcDateTimeProvider`) passa a ser registrado também na Api. O repositório recebe a data limite já calculada e continua sem relógio.
@@ -102,7 +102,7 @@ O Valor Líquido Atual de cada Movimento é informado manualmente. Sem a data da
 ## Consequências
 
 - O relógio passa a existir também na Api, o que supera parcialmente o ADR 0010 (que o restringia ao Web).
-- Como o relógio é UTC, entre 21h e 24h (BRT) "hoje" já é o dia seguinte; o efeito é de um dia na fronteira dos 30 dias.
+- Como o relógio é UTC, entre 21h e 24h (BRT) "hoje" já é o dia seguinte; o efeito é de um dia na fronteira dos 60 dias.
 - Sem total na tela, o usuário vê só os 12 mais antigos; ao atualizar, os seguintes aparecem.
 - O valor pode ser editado pela tela de Edição sem renovar a data, e o Movimento continuará aparecendo como desatualizado. Reavaliar se isso incomodar.
 - A tabela passa a ter 13 índices secundários; pequeno custo extra em escrita.
@@ -233,7 +233,7 @@ Pasta: `Application/Movimentos/Queries/GetMovimentosDesatualizados/`.
 - **`MovimentoDesatualizadoModel`**: `Id`, `ObjetivoNome`, `CorretoraNome`, `ProdutoNome`, `EmissorNome`, `DataVencimento` e `ValorLiquidoAtual`, com `FromDomain(Movimento)`. **Não reaproveitar** `ProximoVencimentoModel` (as telas vão divergir, como no ADR 0010).
 - **`IGetMovimentosDesatualizadosQuery`** e **`GetMovimentosDesatualizadosQuery`**:
   - `ExecuteAsync(Guid ownerId, CancellationToken cancellationToken)` retorna `List<MovimentoDesatualizadoModel>`.
-  - Constantes nomeadas na classe: `DiasLimite = 30` e `QuantidadeMaxima = 12`, no estilo das constantes de `GetProximosVencimentosQuery`.
+  - Constantes nomeadas na classe: `DiasLimite = 60` e `QuantidadeMaxima = 12`, no estilo das constantes de `GetProximosVencimentosQuery`.
   - Calcula o limite com `IDateTimeProvider`: início do dia de hoje (UTC) menos `DiasLimite`.
   - Chama `GetDesatualizadosAsync(ownerId, limite, QuantidadeMaxima, cancellationToken)` e mapeia com `FromDomain`.
   - `catch` registra o erro e relança, **exceto** `OperationCanceledException` (que não é logada), como em `GetMovimentosListQuery`. Não engolir exceções.
@@ -378,7 +378,7 @@ Pasta: `Application/Movimentos/Commands/UpdateValorLiquidoMovimento/`.
 
 1. `dotnet test` na lib e depois na solução do Vault, tudo verde.
 2. Aplicar a migration e conferir `DESCRIBE Movimentos;` e `SHOW INDEX FROM Movimentos;`. Registros antigos com data igual à `DataInvestimento`.
-3. Fronteira (hoje 10/10): atualizado em 10/09 **não** aparece; em 09/09 aparece. Ajustar a data direto no banco para testar.
+3. Fronteira (hoje 10/10): atualizado em 11/08 **não** aparece; em 10/08 aparece. Ajustar a data direto no banco para testar.
 4. Cadastrar um Movimento com `DataInvestimento` retroativa. A data de atualização deve ser a de hoje.
 5. Na tela, informar um valor novo e clicar em Atualizar. Só `ValorLiquidoAtual` e `DataAtualizacaoValorLiquido` mudam, e o item sai da lista.
 6. Editar um movimento pela tela de Edição. A data de atualização **não** muda (D7).
@@ -390,7 +390,7 @@ Pasta: `Application/Movimentos/Commands/UpdateValorLiquidoMovimento/`.
 
 - O `MovimentosController` passa a ter mais dependências. Se continuar crescendo, avaliar separar em outro controller.
 - A propagação do token fora do escopo desta feature segue na discussão geral de `CancellationToken`.
-- O cálculo é em UTC; entre 21h e 24h (BRT) a fronteira dos 30 dias já considera o dia seguinte (efeito só visual, registrado no ADR).
+- O cálculo é em UTC; entre 21h e 24h (BRT) a fronteira dos 60 dias já considera o dia seguinte (efeito só visual, registrado no ADR).
 - O valor pode ser editado na Edição sem renovar a data (D7); reavaliar se incomodar.
 
 ## 8. Fora de escopo

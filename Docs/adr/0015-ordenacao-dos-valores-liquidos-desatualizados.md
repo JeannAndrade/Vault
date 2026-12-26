@@ -10,7 +10,7 @@ O ADR 0011 definiu que a lista de "Manutenção Valor Líquido" é ordenada por 
 
 - A ordenação passa a ser `Corretora.Nome`, `Produto.Nome` e `Emissor.Nome` ascendentes, com `DataAtualizacaoValorLiquido` e `Id` ascendentes como desempate determinístico.
 - A ordenação é aplicada **antes** do `Take(12)`: os 12 itens exibidos são os 12 primeiros dessa ordem, e não os 12 mais defasados.
-- A regra de entrada na lista (ativo e mais de 30 dias) e o limite de 12 itens não mudam.
+- A regra de entrada na lista (ativo e mais de 60 dias) e o limite de 12 itens não mudam.
 - Ordena-se por nome, e não por `Id`: o ganho de desempenho do `Id` é desprezível (a consulta já faz join das entidades e usa filesort nos dois casos) e o GUID geraria uma ordem arbitrária para o usuário.
 - O índice `IX_Movimentos_UserId_EstaAtivo_DataAtualizacaoValorLiquido` é mantido, pois continua atendendo o filtro. Não há migration.
 
