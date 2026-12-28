@@ -4,6 +4,7 @@ using Domain.Emissores;
 using Domain.Objetivos;
 using Domain.Produtos;
 using Domain.TiposRenda;
+using LumiaFoundation.Core.Domain;
 using LumiaFoundation.EFRepository.Repository;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,6 +17,15 @@ public class VaultDbContext(DbContextOptions<VaultDbContext> options) : Reposito
         modelBuilder.ApplyConfigurationsFromAssembly(
             typeof(VaultDbContext).Assembly,
             type => type != typeof(RoleConfiguration));
+
+        // Depois delas, para alcançar todas as entidades já registradas
+        foreach (var tipo in modelBuilder.Model.GetEntityTypes()
+                     .Where(t => typeof(Entity).IsAssignableFrom(t.ClrType)))
+        {
+            modelBuilder.Entity(tipo.ClrType)
+                .Property(nameof(Entity.Id))
+                .ValueGeneratedNever();
+        }
 
         base.OnModelCreating(modelBuilder);
     }
